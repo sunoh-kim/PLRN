@@ -61,7 +61,7 @@ def train(config):
 
     if vis_every > 0:
         nsamples = config["misc"].get("vis_nsamples", 100)
-		vis_data = dsets["train"].get_samples(nsamples)
+        vis_data = dsets["train"].get_samples(nsamples)
         vis_data = dsets["train"].collate_fn(vis_data)
         vis_inp, vis_gt = net.prepare_batch(vis_data)
 
