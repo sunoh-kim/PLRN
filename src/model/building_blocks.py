@@ -25,7 +25,7 @@ def basic_block(idim, odim, ksize=3):
 class ResBlock1D(nn.Module):
     def __init__(self, config, prefix=""):
         super(ResBlock1D, self).__init__() # Must call super __init__()
-        name = prefix if prefix is "" else prefix+"_"
+        name = prefix if prefix == "" else prefix+"_"
 
         # get configuration
         idim = config.get(name+"res_block_1d_idim", -1)
@@ -70,7 +70,7 @@ class ResBlock1D(nn.Module):
 class AttentivePooling(nn.Module):
     def __init__(self, config, prefix=""):
         super(AttentivePooling, self).__init__()
-        name = prefix if prefix is "" else prefix+"_"
+        name = prefix if prefix == "" else prefix+"_"
         print("Attentive Poolig - ", name)
 
         self.att_n = config.get(name+"att_n", 1)
@@ -120,7 +120,7 @@ class AttentivePooling(nn.Module):
 class Attention(nn.Module):
     def __init__(self, config, prefix=""):
         super(Attention, self).__init__()
-        name = prefix if prefix is "" else prefix+"_"
+        name = prefix if prefix == "" else prefix+"_"
         print("Attention - ", name)
 
         # parameters
@@ -198,7 +198,7 @@ class Attention(nn.Module):
 class VideoEmbeddingWithPosition(nn.Module):
     def __init__(self, config, prefix=""):
         super(VideoEmbeddingWithPosition, self).__init__() # Must call super __init__()
-        name = prefix if prefix is "" else prefix+"_"
+        name = prefix if prefix == "" else prefix+"_"
 
         # get configuration
         v_idim = config.get(name+"vemb_idim")
@@ -249,7 +249,7 @@ class QuerySequenceEncoder(nn.Module):
     """
     def __init__(self, config, prefix=""):
         super(QuerySequenceEncoder, self).__init__()
-        name = prefix if prefix is "" else prefix+"_"
+        name = prefix if prefix == "" else prefix+"_"
         print("QuerySequenceEncoder - ", name)
 
         self.use_position = config.get(name+"use_position", True)
@@ -374,7 +374,7 @@ class QueryAttention(nn.Module):
 class HadamardProduct(nn.Module):
     def __init__(self, config, prefix=""):
         super(HadamardProduct, self).__init__() # Must call super __init__()
-        name = prefix if prefix is "" else prefix+"_"
+        name = prefix if prefix == "" else prefix+"_"
         print("Hadamard Product - ", name)
 
         idim_1 = config.get(name+"hp_idim_1", -1)
@@ -398,7 +398,7 @@ class HadamardProduct(nn.Module):
 class NonLocalBlock(nn.Module):
     def __init__(self, config, prefix=""):
         super(NonLocalBlock, self).__init__()
-        name = prefix if prefix is "" else prefix+"_"
+        name = prefix if prefix == "" else prefix+"_"
         print("Non-Local Block - ", name)
 
         # dims
@@ -477,7 +477,7 @@ class NonLocalBlock(nn.Module):
 class LocalGlobalVideoTextInteractions(nn.Module):
     def __init__(self, config, prefix=""):
         super(LocalGlobalVideoTextInteractions, self).__init__()
-        name = prefix if prefix is "" else prefix+"_"
+        name = prefix if prefix == "" else prefix+"_"
         print("Local-Global Video-Text Interactions module - ", name)
 
         # Multimodal fusion layer
@@ -588,7 +588,7 @@ class LocalGlobalVideoTextInteractions(nn.Module):
 class AttentionLocRegressor(nn.Module):
     def __init__(self, config, prefix=""):
         super(AttentionLocRegressor, self).__init__()
-        name = prefix if prefix is "" else prefix+"_"
+        name = prefix if prefix == "" else prefix+"_"
         print("Attention-based Location Regressor - ", name)
 
         self.tatt = AttentivePooling(config, "grounding")
@@ -666,7 +666,7 @@ class TGRegressionCriterion(nn.Module):
     """
     def __init__(self, cfg, prefix=""):
         super(TGRegressionCriterion, self).__init__()
-        self.name = prefix if prefix is "" else prefix+"_"
+        self.name = prefix if prefix == "" else prefix+"_"
 
         self.regloss1 = nn.SmoothL1Loss()
         self.regloss2 = nn.SmoothL1Loss()
@@ -692,7 +692,7 @@ class TGRegressionCriterion(nn.Module):
 class TAGLoss(nn.Module):
     def __init__(self, cfg, prefix=""):
         super(TAGLoss, self).__init__()
-        self.name = prefix if prefix is "" else prefix+"_"
+        self.name = prefix if prefix == "" else prefix+"_"
         print("Temporal Attention Guidance Loss - ", self.name)
 
         self.w = cfg.get("tag_weight", 1.0)
@@ -713,7 +713,7 @@ class TGCenterWidthRegressionCriterion(nn.Module):
     """
     def __init__(self, cfg, prefix=""):
         super(TGCenterWidthRegressionCriterion, self).__init__()
-        self.name = prefix if prefix is "" else prefix+"_"
+        self.name = prefix if prefix == "" else prefix+"_"
 
         self.regloss1 = nn.SmoothL1Loss()
         self.regloss2 = nn.SmoothL1Loss()
