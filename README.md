@@ -41,6 +41,9 @@ bash scripts/eval_model.sh PLRN plrn charades 0
 We used the same [checkpoint selection metric as LGI](https://github.com/JonghwanMun/LGI4temporalgrounding/blob/199e7ab855c30ff25347d15c828473bae929b053/src/utils/eval_utils.py#L29-L30), R@1 at tIoU 0.5, computed on the evaluation set itself (the test split for Charades-STA); no separate validation split is used.
 For ActivityNet Captions, the `val_1`, `val_2`, and `val_1` + `val_2` results come from three separate training runs, each with its checkpoint selected by the highest R@0.5 on its own evaluation set.
 
+All four numbers in each reported row (R@0.3, R@0.5, R@0.7, and mIoU) are measured with that single selected checkpoint (`best.pkl`).
+The per-metric "New best score" lines printed during training by `renew_best_score` are for monitoring.
+
 ## Acknowledgement
 [Local-Global Video-Text Interactions for Temporal Grounding](https://github.com/JonghwanMun/LGI4temporalgrounding) was very helpful for our implementation.
 
