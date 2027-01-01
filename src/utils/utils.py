@@ -65,4 +65,5 @@ def timestamp_to_featstamp(timestamp, nfeats, duration):
     start, end = timestamp
     start = min(int(round(start / duration * nfeats)), nfeats - 1)
     end = max(int(round(end / duration * nfeats)), start + 1)
+    end = min(end, nfeats - 1)
     return start, end
