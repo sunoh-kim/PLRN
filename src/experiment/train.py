@@ -3,7 +3,7 @@ import argparse
 
 from src.experiment import common_functions as cmf
 from src.utils import timer
-
+import torch
 
 """ Get parameters """
 def _get_argument_params():
@@ -23,6 +23,16 @@ def _get_argument_params():
 	params = vars(parser.parse_args())
 	print(json.dumps(params, indent=4))
 	return params
+
+def visualize_safely(net, vis_inp, vis_gt, prefix):
+    was_training = net.training
+    net.eval()
+
+    try:
+        with torch.no_grad():
+            net.visualize(vis_inp, vis_gt, prefix)
+    finally:
+        net.train(was_training)
 
 """ Training the network """
 def train(config):
@@ -51,12 +61,11 @@ def train(config):
 
     if vis_every > 0:
         nsamples = config["misc"].get("vis_nsamples", 100)
-        vis_data = dsets["train"].get_samples(int(nsamples/2))
-        vis_data.extend(dsets["test"].get_samples(int(nsamples/2)))
+		vis_data = dsets["train"].get_samples(nsamples)
         vis_data = dsets["train"].collate_fn(vis_data)
         vis_inp, vis_gt = net.prepare_batch(vis_data)
 
-        net.visualize(vis_inp, vis_gt, "epoch{:03d}".format(0))
+        visualize_safely(net, vis_inp, vis_gt, "epoch{:03d}".format(0))
 
     # We evaluate initialized model
     #cmf.test(config, L["test"], net, 0, eval_logger, mode="Valid")
@@ -100,7 +109,7 @@ def train(config):
 
         # visualize network learning status
         if (vis_every > 0) and (epoch % vis_every == 0):
-            net.visualize(vis_inp, vis_gt, "epoch{:03d}".format(epoch))
+            visualize_safely(net, vis_inp, vis_gt, "epoch{:03d}".format(epoch))
 
         # validate current model
         if (epoch > eval_after) and (epoch % eval_every == 0):
